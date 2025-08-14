@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home | MiniShop</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Custom CSS -->
+  <style>
+    body {
+      background-image: url('fg.jpg'); /* صورة الخلفية */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+     /* MiniShop logo بتدرج لوني */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 28px;
+  background: linear-gradient(45deg, #007bff, #8e44ad); /* أزرق لبنفسجي */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* تأثير hover على عناصر الـ nav */
+.navbar-nav .nav-link {
+  position: relative;
+  color: #333;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+/* الخط اللي يظهر تحت العنصر */
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #007bff;
+  transition: width 0.3s ease;
+}
+
+/* عند المرور بالماوس */
+.navbar-nav .nav-link:hover {
+  background: linear-gradient(45deg, #007bff, #8e44ad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* ظل خفيف */
+  transform: translateY(-3px) scale(1.05); /* حركة بسيطة */
+}
+
+
+/* الخط تحت الرابط يتمدد */
+
+
+
+    .slide-img {
+      height: 600px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: transform 0.5s ease;
+    }
+
+    .swiper-slide:hover .slide-img {
+      transform: scale(1.03);
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: #fff;
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .swiper-button-next:hover,
+    .swiper-button-prev:hover {
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    .swiper-pagination-bullet {
+      background: #fff;
+      opacity: 0.7;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: #007bff;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="#">MiniShop</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="add-product.html">Add Product</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Swiper Slider -->
+  <div class="container mt-5">
+    <div class="swiper mySwiper position-relative">
+     
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+  <img src="kk.jpg" class="img-fluid w-100 rounded-lg" style="height: 600px; object-fit: contain;">
+</div>
+<div class="swiper-slide">
+  <img src="ll.jpg" class="img-fluid w-100 rounded-lg" style="height: 600px; object-fit: contain;">
+</div>
+<div class="swiper-slide">
+  <img src="uu.jpg" class="img-fluid w-100 rounded-lg" style="height: 600px; object-fit: contain;">
+</div>
+<div class="swiper-slide">
+  <img src="jj.jpg" class="img-fluid w-100 rounded-lg" style="height: 600px; object-fit: contain;">
+</div>
+<div class="swiper-slide">
+  <img src="hh.jpg" class="img-fluid w-100 rounded-lg" style="height: 600px; object-fit: contain;">
+</div>
+<div class="swiper-slide">
+  <img src="ph.jpg" class="img-fluid w-100 rounded-lg" style="height: 600px; object-fit: contain;">
+</div>
+
+      </div>
+      
+
+      <!-- أسهم التنقل -->
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+
+      <!-- نقاط التبديل -->
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // حماية الصفحة من الوصول بدون تسجيل دخول
+    if (!localStorage.getItem("isLoggedIn")) {
+      window.location.href = "index.html";
+    }
+
+    // تسجيل الخروج
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "index.html";
+    }
+
+    // تهيئة السلايدر
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      speed: 800,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+      },
+      effect: "slide" // ممكن تغيرها لـ "fade" أو "cube" للتجربة
+    });
+  </script>
+</body>
+</html>

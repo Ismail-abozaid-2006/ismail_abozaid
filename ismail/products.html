@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <title>Products | MiniShop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap 4.6 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+  />
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    .navbar-brand {
+  font-weight: bold;
+  font-size: 28px;
+  background: linear-gradient(45deg, #007bff, #8e44ad); /* أزرق لبنفسجي */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+ body {
+      background-image: url('fg.jpg'); /* صورة الخلفية */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    /* صورة المنتج بدون قص وتناسب الحجم */
+    .card-img-top {
+      width: 100%;
+      height: 220px;
+      object-fit: contain; /* مهم عشان تظهر الصورة كاملة داخل الإطار */
+      background: #f8f9fa; /* خلفية فاتحة لتوضيح الصورة */
+      transition: transform 0.3s ease;
+    }
+
+    /* أنيميشن للبطاقات عند الظهور */
+    /* تحسين أنيميشن دخول البطاقات */
+.card {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeInUp 0.6s forwards ease-in-out;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* عند ظهور البطاقة */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* عند المرور بالماوس */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+/* عند الضغط */
+.card:active {
+  transform: scale(0.98);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+
+.card:hover {
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.15);
+  transform: translateY(-5px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+    /* تأخير تدريجي للبطاقات حسب ترتيبها */
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.3s; }
+    .card:nth-child(3) { animation-delay: 0.5s; }
+    .card:nth-child(4) { animation-delay: 0.7s; }
+    .card:nth-child(5) { animation-delay: 0.9s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* تأثير تكبير بسيط عند المرور على الصورة */
+    .card-img-top:hover {
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+
+    /* تعديل مودال السلة ليكون responsive ومرتب */
+    #cart-modal {
+      border-radius: 8px;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    /* زر الحذف داخل السلة */
+    #cart-items button {
+      min-width: 60px;
+    }
+    /* تأثير جذاب على روابط الـ navbar */
+.navbar-nav .nav-link {
+  position: relative;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+/* تدرج لوني وظل خفيف عند الـ hover */
+.navbar-nav .nav-link:hover {
+  background: linear-gradient(45deg, #007bff, #8e44ad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px) scale(1.05);
+}
+.btn-success:hover {
+  background: linear-gradient(45deg, #28a745, #218838);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="#">MiniShop</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="add-product.html">Add Product</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" onclick="showCart(event)">
+            🛒 Cart (<span id="cart-count">0</span>)
+          </a>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Product List -->
+  <div class="container mt-5">
+    <div class="row" id="product-list">
+      <!-- Products will appear here -->
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div
+    id="cart-modal"
+    style="
+      display: none;
+      position: fixed;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 20px;
+      border: 1px solid #ccc;
+      z-index: 1050;
+      max-height: 70vh;
+      overflow-y: auto;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    "
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-title"
+  >
+    <h4 id="cart-title" class="mb-3">🛒 سلة المشتريات</h4>
+    <ul id="cart-items" class="list-unstyled"></ul>
+    <div class="mt-3 d-flex justify-content-between align-items-center">
+      <strong>الإجمالي: $<span id="cart-total">0.00</span></strong>
+      <button class="btn btn-secondary" onclick="closeCart()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div
+    id="cart-overlay"
+    style="
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1040;
+    "
+    onclick="closeCart()"
+  ></div>
+
+  <!-- JS dependencies for Bootstrap 4 -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+
+  <script>
+    // جلب المنتجات من localStorage أو مصفوفة تجريبية إذا مفيش منتجات محفوظة
+    let products = JSON.parse(localStorage.getItem("products")) || [
+      {
+  name: "Joggers",
+  price: 10,
+  image: 'uu.jpg'
+},
+      {
+        name: 'Sneakers',
+        price: 5,
+        image: 'ph.jpg'
+      },
+      {
+        name: "T-shirts",
+        price: 7,
+        image: 'kk.jpg'
+      }
+    ];
+
+    // جلب السلة من localStorage أو مصفوفة فارغة
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const productList = document.getElementById("product-list");
+    const cartCount = document.getElementById("cart-count");
+    const cartItems = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    // عرض المنتجات في الصفحة
+    function displayProducts() {
+      productList.innerHTML = "";
+
+      if (products.length === 0) {
+        productList.innerHTML = `<div class="col-12 text-center"><p>لا توجد منتجات لعرضها.</p></div>`;
+        return;
+      }
+
+      products.forEach((product, index) => {
+        const col = document.createElement("div");
+        col.classList.add("col-md-4", "mb-4");
+
+        // نضيف class card مع animate
+        const card = document.createElement("div");
+        card.className = "card h-100";
+
+        card.innerHTML = `
+          <img src="${product.image}" class="card-img-top" alt="${product.name}" />
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">${product.name}</h5>
+            <p class="card-text">السعر: $${product.price.toFixed(2)}</p>
+            <div class="mt-auto d-flex justify-content-between">
+              <button class="btn btn-success btn-sm" onclick="addToCart(${index})">Add to Cart</button>
+              <button class="btn btn-danger btn-sm" onclick="removeProduct(${index})">Remove</button>
+            </div>
+          </div>
+        `;
+
+        col.appendChild(card);
+        productList.appendChild(col);
+      });
+    }
+
+    // حذف المنتج مع تأكيد SweetAlert
+    function removeProduct(index) {
+      Swal.fire({
+        title: "هل أنت متأكد من حذف المنتج؟",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "نعم، احذف!",
+        cancelButtonText: "لا",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          products.splice(index, 1);
+          localStorage.setItem("products", JSON.stringify(products));
+          displayProducts();
+          Swal.fire("تم الحذف!", "", "success");
+          updateCartAfterRemove();
+        }
+      });
+    }
+
+    // إضافة المنتج للسلة
+    function addToCart(index) {
+      const product = products[index];
+      const cartIndex = cart.findIndex((item) => item.name === product.name);
+
+      if (cartIndex > -1) {
+        cart[cartIndex].quantity++;
+      } else {
+        cart.push({ name: product.name, quantity: 1, image: product.image, price: product.price });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+
+      Swal.fire({
+        icon: "success",
+        title: "تمت الإضافة للسلة",
+        text: `${product.name} أضيف للسلة`,
+        timer: 1500,
+        showConfirmButton: false,
+      });
+    }
+
+    // تحديث عداد السلة
+    function updateCartCount() {
+      let count = 0;
+      cart.forEach((item) => (count += item.quantity));
+      cartCount.textContent = count;
+    }
+
+    // تحديث السلة عند حذف منتج من المنتجات عشان نزيله من السلة إذا موجود
+    function updateCartAfterRemove() {
+      let changed = false;
+      cart = cart.filter((item) => {
+        const found = products.find((p) => p.name === item.name);
+        if (!found) {
+          changed = true;
+          return false;
+        }
+        return true;
+      });
+      if (changed) {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+      }
+    }
+
+    // عرض السلة في مودال
+    function showCart(event) {
+      if (event) event.preventDefault();
+
+      cartItems.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `<li>السلة فارغة</li>`;
+      } else {
+        cart.forEach((item, idx) => {
+          total += item.price * item.quantity;
+
+          const li = document.createElement("li");
+          li.classList.add("d-flex", "align-items-center", "mb-2");
+
+          li.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border: 1px solid #ccc; margin-right: 10px;">
+            <div>
+              <strong>${item.name}</strong><br />
+              الكمية: ${item.quantity} <br />
+              السعر للوحدة: $${item.price.toFixed(2)}
+            </div>
+            <button class="btn btn-sm btn-danger ml-auto" onclick="removeFromCart(${idx})" style="margin-left:auto;">حذف</button>
+          `;
+
+          cartItems.appendChild(li);
+        });
+      }
+
+      cartTotal.textContent = total.toFixed(2);
+
+      document.getElementById("cart-modal").style.display = "block";
+      document.getElementById("cart-overlay").style.display = "block";
+    }
+
+    // إغلاق مودال السلة
+    function closeCart() {
+      document.getElementById("cart-modal").style.display = "none";
+      document.getElementById("cart-overlay").style.display = "none";
+    }
+
+    // حذف منتج من السلة
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showCart();
+    }
+
+    // دالة خروج (تعديل حسب مشروعك)
+        // دالة خروج (تعديل حسب مشروعك)
+    function logout() {
+      // حذف بيانات المستخدم مثلاً
+      localStorage.removeItem("loggedInUser");
+      // إعادة التوجيه لصفحة تسجيل الدخول
+      window.location.href = "index.html";
+    }
+
+    // تشغيل أولي
+    displayProducts();
+    updateCartCount();
+  </script>
+</body>
+</html>
+
+     

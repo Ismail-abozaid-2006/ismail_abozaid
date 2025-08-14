@@ -1,0 +1,137 @@
+
+.navbar-nav .nav-link {
+  position: relative;
+  color: #333;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+/* الخط اللي يظهر تحت العنصر */
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #007bff;
+  transition: width 0.3s ease;
+}
+
+/* عند المرور بالماوس */
+.navbar-nav .nav-link:hover {
+  color: #007bff; /* اللون عند الـ hover */
+  transform: translateY(-3px) scale(1.05); /* يتحرك ويكبر شوية */
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2); /* ظل خفيف */
+}
+
+/* الخط تحت الرابط يتمدد */
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+  
+}
+ body {
+      background-image: url('fg.jpg'); /* صورة الخلفية */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+     /* MiniShop logo بتدرج لوني */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 28px;
+  background: linear-gradient(45deg, #007bff, #8e44ad); /* أزرق لبنفسجي */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* تأثير hover على عناصر الـ nav */
+.navbar-nav .nav-link {
+  position: relative;
+  color: #333;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+/* الخط اللي يظهر تحت العنصر */
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #007bff;
+  transition: width 0.3s ease;
+}
+
+/* عند المرور بالماوس */
+.navbar-nav .nav-link:hover {
+  color: #007bff; /* اللون عند الـ hover */
+  transform: translateY(-3px) scale(1.05); /* يتحرك ويكبر شوية */
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2); /* ظل خفيف */
+}
+
+/* الخط تحت الرابط يتمدد */
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+
+
+    .slide-img {
+      height: 600px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: transform 0.5s ease;
+    }
+
+    .swiper-slide:hover .slide-img {
+      transform: scale(1.03);
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: #fff;
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .swiper-button-next:hover,
+    .swiper-button-prev:hover {
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    .swiper-pagination-bullet {
+      background: #fff;
+      opacity: 0.7;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: #007bff;
+      opacity: 1;
+    }
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Allow main to grow and push footer down */
+main {
+  flex: 1;
+}
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
